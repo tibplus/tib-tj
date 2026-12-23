@@ -179,7 +179,11 @@ nav{height:var(--bar);padding:0 var(--side)}
 @media(min-width:1600px){#phone{--w:1360px}.hero{min-height:500px}.hero h1{font-size:46px}.hero p{font-size:19px}.scan{width:min(44%,380px)}}
 @media(hover:hover){.ic:hover i{transform:scale(1.06)}a.w:hover,a.row:hover,summary:hover{background-color:rgba(255,255,255,.1)}.wa:hover,.call:hover{filter:brightness(1.12)}}
 @media(max-width:350px){.ic i{width:58px;height:58px}.hero h1{font-size:22px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+/* спокойное движение, когда телефон или браузер отключил анимацию: значения --bed и --p ставит calm() */
+.calm .bed{animation:none!important;transform:translateX(var(--bed,-30px))}
+.calm .wa::after{animation:none!important;transform:none;inset:-5px;border:0;background:none;box-shadow:0 0 0 3px #2fce74,0 0 18px 4px rgba(47,206,116,.75);opacity:var(--p,0)}
+.calm .wa svg{animation:none!important;transform:scale(calc(1 + .1*var(--p,0)))}
 
 /* ===== тема 23.12.2026: цвета и приёмы khatmedun.tj ===== */
 :root,:root[data-theme]{color-scheme:light;--deep:#0b3b3d;--deep2:#082d2f;--teal:#00baba;--teali:#00797b;--gold:#9d835b;--paper:#fff;--softbg:#f2f6f6;

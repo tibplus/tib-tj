@@ -128,4 +128,19 @@ const leave=()=>{if(inside){inside=0;history.back()}else location.hash='home'};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)leave()});
 addEventListener('hashchange',show);
 home();add();show();setInterval(status,60000);
+
+// Пациент и кнопка WhatsApp двигаются и там, где анимация CSS отключена (энергосбережение, «Удалить анимации»).
+// Тогда включаем спокойную версию: медленный заезд стола и мягкое свечение кнопки, без вспышек и вращения.
+const ph=$('phone'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let timer=0,t0=0;
+const calm=on=>{if(on==!!timer)return;ph.classList.toggle('calm',on);
+ if(!on){clearInterval(timer);timer=0;return}
+ t0=performance.now();timer=setInterval(()=>{if(document.hidden)return;const t=(performance.now()-t0)/1000;
+  const wave=s=>(1-Math.cos(2*Math.PI*t/s))/2; // плавно 0 → 1 → 0 за s секунд
+  ph.style.setProperty('--p',wave(3).toFixed(3));if(!cur)ph.style.setProperty('--bed',(41*wave(12)-30).toFixed(2)+'px')},40)};
+const turn=()=>getComputedStyle(document.querySelector('.ring')).transform;
+const check=()=>{if(timer)return;if(still.matches)return calm(true);
+ if(document.hidden||cur)return setTimeout(check,1500); // пауза, а не отключение
+ const a=turn();setTimeout(()=>{if(!document.hidden&&!cur&&turn()==a)calm(true);else setTimeout(check,3000)},500)};
+check();still.addEventListener('change',()=>{calm(false);check()});
 }
