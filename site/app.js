@@ -80,15 +80,16 @@ trust:()=>{const t=T[L];return `<h2>${t.trustH}</h2><ul class="list">${t.tr.map(
 // Статус ответа по времени Душанбе (UTC+5): пн–сб, 9–19
 const status=()=>{const d=new Date(Date.now()+18e6),w=d.getUTCDay(),h=d.getUTCHours(),o=$('open');
 const n=w&&h>=9&&h<19?0:w&&h<9?1:w==6?3:2;o.textContent=T[L].st[n];o.classList.toggle('on',!n)};
-const links=(h,a)=>a&&a.length?`<h2 class="sec">${h}</h2><ul class="list glass">${a.map(([u,n])=>`<li><a class="row" href="${u}"><div>${n}</div>${go}</a></li>`).join('')}</ul>`:'';
+const links=(h,a,c)=>a&&a.length?`<section class="${c}"><h2 class="sec">${h}</h2><ul class="list glass">${a.map(([u,n])=>`<li><a class="row" href="${u}"><div>${n}</div>${go}</a></li>`).join('')}</ul></section>`:'';
 const home=()=>{const t=T[L];document.documentElement.lang=L;
 $('home').innerHTML=`<div class="top"><span class="logo">${mark}<span><b>TIB.TJ</b><small>${t.slogan}</small></span></span><div class="seg" role="group" aria-label="Забон / Язык"><button id="tg" data-l="tg" lang="tg" aria-pressed="${L=='tg'}">Тоҷ</button><button id="ru" data-l="ru" lang="ru" aria-pressed="${L=='ru'}">Рус</button></div></div>
-<div class="hero"><a class="scan" href="#mrt" aria-label="${t.mrt}">${scanner}</a><h1>${PAGE&&PAGE[L].h||t.h}</h1><p>${PAGE&&PAGE[L].sub||t.sub}</p>${films}<span class="open" id="open"></span></div>${PAGE&&PAGE[L].b?`<div class="list glass more info">${PAGE[L].b.map(([h,x])=>`<h2>${h}</h2><p>${x}</p>`).join('')}</div>`+links(t.rel,PAGE[L].rel):''}
-<h2 class="sec">${t.pick}</h2><div class="grid">${['mrt','kt','uzi','tests'].map(k=>`<a class="ic" href="#${k}" data-k="${k}"><i ${bg(k)}>${svg(k)}</i>${t[k]}</a>`).join('')}</div>
-<h2 class="sec">${t.ready}</h2><div class="two">${E.uzi.flatMap(e=>e.p.map(x=>[e,...x])).sort((a,b)=>a[2]-b[2]).map(([e,c,p,d])=>`<a class="w" href="#uzi"><b>${t.uzi}: ${e[L].toLowerCase()}</b><strong>${p} <small>${t.som}</small></strong><span>${name(c)}</span><span>${t.checked} ${d}</span></a>`).join('')}</div>
-<ul class="list glass more"><li><a class="row" href="${link()}" ${ext}><div><b>${t.other}</b><p class="ask">${t.none}</p></div>${go}</a></li></ul>
+<section class="s-hero"><div class="hero"><a class="scan" href="#mrt" aria-label="${t.mrt}">${scanner}</a><h1>${PAGE&&PAGE[L].h||t.h}</h1><p>${PAGE&&PAGE[L].sub||t.sub}</p>${films}<span class="open" id="open"></span></div></section>${PAGE&&PAGE[L].b?`<div class="list glass more info s-info">${PAGE[L].b.map(([h,x])=>`<h2>${h}</h2><p>${x}</p>`).join('')}</div>`+links(t.rel,PAGE[L].rel,'s-rel'):''}
+<section class="s-pick"><h2 class="sec">${t.pick}</h2><div class="grid">${['mrt','kt','uzi','tests'].map(k=>`<a class="ic" href="#${k}" data-k="${k}"><i ${bg(k)}>${svg(k)}</i>${t[k]}</a>`).join('')}</div></section>
+<section class="s-ready"><h2 class="sec">${t.ready}</h2><div class="two">${E.uzi.flatMap(e=>e.p.map(x=>[e,...x])).sort((a,b)=>a[2]-b[2]).map(([e,c,p,d])=>`<a class="w" href="#uzi"><b>${t.uzi}: ${e[L].toLowerCase()}</b><strong>${p} <small>${t.som}</small></strong><span>${name(c)}</span><span>${t.checked} ${d}</span></a>`).join('')}</div>
+<ul class="list glass more"><li><a class="row" href="${link()}" ${ext}><div><b>${t.other}</b><p class="ask">${t.none}</p></div>${go}</a></li></ul></section>
 <aside id="add" hidden></aside>
-${links(t.det,HUBS&&!(PAGE&&PAGE[L].b)&&HUBS[L])}<h2 class="sec">${t.about}</h2><ul class="list glass">${['how','faq','trust'].map(k=>`<li><a class="row" href="#${k}" data-k="${k}"><i class="sq" ${bg(k)}>${svg(k)}</i><div>${t[k]}</div>${go}</a></li>`).join('')}</ul><ul class="list glass more"><li><a class="row" href="tel:+${PHONE}"><div><b>${t.call}: +992 78 888 03 03</b><p>${t.hrs}</p></div>${go}</a></li></ul><p class="about">${t.who}</p><p class="about">${t.earn}</p>`;
+${links(t.det,HUBS&&!(PAGE&&PAGE[L].b)&&HUBS[L],'s-det')}<section class="s-about"><h2 class="sec">${t.about}</h2><ul class="list glass">${['how','faq','trust'].map(k=>`<li><a class="row" href="#${k}" data-k="${k}"><i class="sq" ${bg(k)}>${svg(k)}</i><div>${t[k]}</div>${go}</a></li>`).join('')}</ul></section><section class="s-contact"><ul class="list glass more"><li><a class="row" href="tel:+${PHONE}"><div><b>${t.call}: +992 78 888 03 03</b><p>${t.hrs}</p></div>${go}</a></li></ul><p class="about">${t.who}</p><p class="about">${t.earn}</p></section>`;
+$('home').classList.toggle('long',!!(PAGE&&PAGE[L].b));
 $('dock').innerHTML=`<a class="call" href="tel:+${PHONE}" aria-label="${t.call}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.500 3.500 13 10c.5 1 .2 2-.6 2.700l-2 1.800c1.500 3.200 4 5.700 7.100 7.100l1.800-2c.7-.8 1.700-1.100 2.700-.6l6.500 3.500c.8.4 1.200 1.300.9 2.200-.8 2.800-3 4.300-5.900 4.300C13 29 3 19 3 8.500c0-2.900 1.500-5.100 4.300-5.900.9-.3 1.800.1 2.200.9z"/></svg></a><a class="wa" href="${main()}" ${ext}>${bubble}<span>${t.wa}<small>${t.waS}</small></span></a>`;status()};
 
 // Карточка «На главный экран»: кнопка на Android, подсказка на iPhone и внутри Instagram.
@@ -121,7 +122,5 @@ document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),a=e.t
 const leave=()=>{if(inside){inside=0;history.back()}else location.hash='home'};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)leave()});
 addEventListener('hashchange',show);
-const tick=()=>$('clock').textContent=new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
-tick();setInterval(tick,20000);
 home();add();show();setInterval(status,60000);
 }
