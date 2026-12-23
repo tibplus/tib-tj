@@ -16,7 +16,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .seg,.hero,.w,#dock,#add{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 .seg{box-shadow:var(--edge);display:flex;background:var(--seg);border-radius:17px;padding:3px;color:var(--ink)}
-.logo{display:flex;align-items:center;gap:9px;line-height:1.1}
+.logo{cursor:pointer;display:flex;align-items:center;gap:9px;line-height:1.1}
 .logo svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 6px rgba(4,14,40,.4))}
 .logo b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .logo small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#e6f0ff}
@@ -121,6 +121,7 @@ details p{padding:0 16px 16px;color:var(--soft)}
 
 #ttl{position:absolute;left:50%;transform:translateX(-50%);line-height:44px;top:calc(6px + env(safe-area-inset-top));font-weight:600;opacity:0;transition:opacity .2s}
 .rolled #ttl{opacity:1}
+nav .logo svg{width:44px;height:44px}
 #home{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 #dock{bottom:calc(10px + env(safe-area-inset-bottom))}
 nav{height:calc(64px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}

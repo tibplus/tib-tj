@@ -86,8 +86,9 @@ const N=Object.values(E).flat().flatMap(e=>e.p).length,DAY=Object.values(E).flat
 const FACT={ru:[['4','вида обследований'],[N,'проверенные цены'],['9–19','отвечаем, пн⁠–⁠сб']],tg:[['4','намуди муоина'],[N,'нархи санҷидашуда'],['9–19','душанбе – шанбе']]};
 const live=()=>{const h={ru:`Проверено цен: <b>${N}</b> · ${DAY}`,tg:`Нархҳои санҷидашуда: <b>${N}</b> · ${DAY}`}[L];document.querySelectorAll('.live').forEach(e=>e.innerHTML=h)};
 $('home').addEventListener('scroll',e=>{const h=e.target,y=h.scrollTop;$('phone').classList.toggle('down',y>24);$('bar').style.transform=`scaleX(${y/Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
+const root=()=>L=='ru'?'/ru':'/',onRoot=!(PAGE&&PAGE[L].b); // адрес главной на выбранном языке; открыта ли сейчас главная
 const home=()=>{const t=T[L];document.documentElement.lang=L;
-$('home').innerHTML=`<div class="top"><span class="logo">${mark}<span><b>TIB.TJ</b><small>${t.slogan}</small></span></span><div class="menu">${['mrt','kt','uzi','tests','how','faq'].map(k=>`<a href="#${k}">${t[k]}</a>`).join('')}</div><div class="seg" role="group" aria-label="Забон / Язык"><button id="tg" data-l="tg" lang="tg" aria-pressed="${L=='tg'}">Тоҷ</button><button id="ru" data-l="ru" lang="ru" aria-pressed="${L=='ru'}">Рус</button></div></div>
+$('home').innerHTML=`<div class="top"><a class="logo" href="${root()}">${mark}<span><b>TIB.TJ</b><small>${t.slogan}</small></span></a><div class="menu">${['mrt','kt','uzi','tests','how','faq'].map(k=>`<a href="#${k}">${t[k]}</a>`).join('')}</div><div class="seg" role="group" aria-label="Забон / Язык"><button id="tg" data-l="tg" lang="tg" aria-pressed="${L=='tg'}">Тоҷ</button><button id="ru" data-l="ru" lang="ru" aria-pressed="${L=='ru'}">Рус</button></div></div>
 <section class="s-hero"><div class="hero"><a class="scan" href="#mrt" aria-label="${t.mrt}">${scanner}</a><h1>${PAGE&&PAGE[L].h||t.h}</h1><p>${PAGE&&PAGE[L].sub||t.sub}</p><div class="act"><a class="cta" href="${main()}" ${ext}>${t.wa} ${t.waS}<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></a>${films}</div><div class="facts">${FACT[L].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div><div class="live"></div><span class="open" id="open"></span></div></section>${PAGE&&PAGE[L].b?`<div class="list glass more info s-info">${PAGE[L].b.map(([h,x])=>`<h2>${h}</h2><p>${x}</p>`).join('')}</div>`+links(t.rel,PAGE[L].rel,'s-rel'):''}
 <section class="s-pick"><h2 class="sec">${t.pick}</h2><div class="grid">${['mrt','kt','uzi','tests'].map(k=>`<a class="ic" href="#${k}" data-k="${k}"><i ${bg(k)}>${svg(k)}</i>${t[k]}</a>`).join('')}</div></section>
 <section class="s-ready"><h2 class="sec">${t.ready}</h2><div class="two">${E.uzi.flatMap(e=>e.p.map(x=>[e,...x])).sort((a,b)=>a[2]-b[2]).map(([e,c,p,d])=>`<a class="w" href="#uzi"><b>${t.uzi}: ${e[L].toLowerCase()}</b><strong>${p} <small>${t.som}</small></strong><span>${name(c)}</span><span>${t.checked} ${d}</span></a>`).join('')}</div>
@@ -112,7 +113,7 @@ let cur='',origin=null;
 const show=()=>{const k=location.hash.slice(1),on=k in V,ph=$('phone'),app=$('app');
  if(on){const b=ph.getBoundingClientRect(),s=origin||document.querySelector(`[data-k=${k}]`),r=s.getBoundingClientRect();
   if(!cur)app.style.transformOrigin=`${r.left+r.width/2-b.left}px ${r.top+r.height/2-b.top}px`;
-  app.innerHTML=`<nav><button id="back"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m14 3-8 8 8 8"/></svg>${T[L].back}</button><b id="ttl" aria-hidden="true">${T[L][k]}</b></nav><div class="body">${V[k]()}</div>`;app.scrollTop=0;app.offsetWidth}
+  app.innerHTML=`<nav><button id="back"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m14 3-8 8 8 8"/></svg>${onRoot?T[L].back:{ru:'Назад',tg:'Бозгашт'}[L]}</button><b id="ttl" aria-hidden="true">${T[L][k]}</b><a class="logo" href="${root()}" aria-label="TIB.TJ: ${T[L].back}">${mark}</a></nav><div class="body">${V[k]()}</div>`;app.scrollTop=0;app.offsetWidth}
  ph.classList.toggle('away',on);app.inert=!on;$('home').inert=on;
  if(on)$('back').focus({preventScroll:true,focusVisible:false});else if(cur)document.querySelector(`[data-k=${cur}]`)?.focus({preventScroll:true,focusVisible:false});
  cur=on?k:'';origin=null};
@@ -122,6 +123,7 @@ document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),a=e.t
  if(l){L=l.dataset.l;try{localStorage.tib=L}catch{}home();add();$(L).focus({focusVisible:false})}
  if(a){origin=a.querySelector('i:only-of-type')||a;inside=1}
  if(e.target.closest('#back'))leave();
+ if(e.target.closest('.logo')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){try{localStorage.tib=L}catch{}if(onRoot){e.preventDefault();if(cur)leave();$('home').scrollTo({top:0,behavior:cur||still.matches?'auto':'smooth'})}}
  if(e.target.closest('#addx'))shut();
  if(e.target.closest('#addgo')){if(ask){const a=ask;ask=null;a.prompt();a.userChoice.then(shut,shut)}else{told=true;add();$('addx').focus({focusVisible:false})}}});
 const leave=()=>{if(inside){inside=0;history.back()}else location.hash='home'};
